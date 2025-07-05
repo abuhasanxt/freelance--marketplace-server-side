@@ -45,6 +45,23 @@ async function run() {
       res.send(result);
     });
 
+    app.put("/addTask/:id", async (req, res) => {
+      const id = req.params.id;
+      const filter = { _id: new ObjectId(id) };
+      const options = { upsert: true };
+      const updatedTask = req.body;
+      const updatedDoc = {
+        $set: updatedTask,
+      };
+
+      const result = await taskCollection.updateOne(
+        filter,
+        updatedDoc,
+        options
+      );
+      res.send(result);
+    });
+
     app.delete("/addTask/:id", async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
